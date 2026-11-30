@@ -17,7 +17,8 @@ class Countdown:
         self.finished = finished
         self.clock = clock
         self.pending = None
-        self.deadline = 0
+        self.started_at = 0
+        self.duration = 0
 
     def cancel(self):
         if self.pending is not None:
@@ -26,12 +27,14 @@ class Countdown:
 
     def start(self, seconds):
         self.cancel()
-        self.deadline = self.clock() + seconds
+        self.started_at = self.clock()
+        self.duration = seconds
         self.tick()
 
     def tick(self):
         self.pending = None
-        remaining = max(0, math.ceil(self.deadline - self.clock()))
+        elapsed = math.floor(self.clock() - self.started_at)
+        remaining = max(0, self.duration - elapsed)
         hours, remainder = divmod(remaining, 3600)
         minutes, seconds = divmod(remainder, 60)
         self.display(hours, minutes, seconds)
